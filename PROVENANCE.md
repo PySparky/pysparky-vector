@@ -25,3 +25,7 @@ and is not relicensed by this repository's MIT declaration.
 
 This record documents the reviewed repository state and license scope. It does
 not retroactively remove or restrict rights already granted for any material.
+
+The repository-level `AGENTS.md` was independently authored from PySparky issue
+#11 and the owner's one-board decision. It is original project guidance and
+does not change the MIT scope or the separate CC0-1.0 notice.
