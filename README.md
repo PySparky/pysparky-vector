@@ -127,6 +127,14 @@ tests/test_metrics.py::test_cosine_similarity PASSED
 tests/test_vector_ops.py::test_vector_search_registry PASSED
 ```
 
+To build the package and verify license metadata in both distributions:
+
+```bash
+mise install "python@3.11.18" "uv@0.13.10"
+mise exec python@3.11.18 uv@0.13.10 -- uv build --out-dir dist
+mise exec python@3.11.18 uv@0.13.10 -- python scripts/check_license_consistency.py --dist dist
+```
+
 ---
 
 ## 📘 Development Tips
@@ -172,7 +180,9 @@ print(pyspark_vector.__file__)
 ---
 
 ## 🪪 License
-MIT License © 2025 Cenz Wong
+Original project code and documentation are available under the MIT License; see
+[LICENSE](LICENSE). Third-party material retains its original license; see
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ---
 
