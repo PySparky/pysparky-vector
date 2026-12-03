@@ -29,3 +29,12 @@ create remote issues for temporary steps.
 - Use small synthetic arrays and deterministic ordering in tests and examples.
 - Follow the existing test and packaging configuration; preserve the CC0-1.0
   notice for copied `.gitignore` content.
+
+## Documentation site
+
+- The site source is `src/content/docs/`; generated build output under `dist/` is not source.
+- The site uses pinned Astro, Starlight, and starlight-pydocs dependencies plus Griffe 2.4.1 for API extraction.
+- Preserve the project Pages base path `/pysparky-vector` and the existing README homepage when changing routes.
+- Build and validate with `mise install`, `mise run docs:install`, and `mise run docs:check`.
+- API signatures and parameter descriptions come from `pysparky_vector/` through generated Pydocs pages.
+- Do not change the MIT license or the separate CC0-1.0 notice for `.gitignore` material.

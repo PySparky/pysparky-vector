@@ -213,3 +213,7 @@ __pycache__/
 build/
 dist/
 .pytest_cache/
+node_modules/
+.astro/
+.pnpm-store/
+.playwright-cli/

@@ -1,5 +1,7 @@
 # 🧮 pyspark-vector
 
+Documentation site: <https://pysparky.github.io/pysparky-vector/>.
+
 A lightweight, Spark-native library for computing **vector similarity and distance** directly in **PySpark DataFrames** — no UDFs, no Pandas overhead.
 
 It lets you perform operations like cosine similarity, Euclidean distance, or dot product directly using Spark SQL column expressions, just like a mini vector database.
@@ -22,8 +24,8 @@ It lets you perform operations like cosine similarity, Euclidean distance, or do
 Clone the repo and install in **editable** mode (recommended for development):
 
 ```bash
-git clone https://github.com/yourname/pyspark-vector.git
-cd pyspark-vector
+git clone https://github.com/PySparky/pysparky-vector.git
+cd pysparky-vector
 pip install -e .[dev]
 ```
 
@@ -37,7 +39,7 @@ pip install -e .[dev]
 ## 🧱 Project Structure
 
 ```
-pyspark_vector/
+pysparky_vector/
 ├── core/
 │   └── vector_ops.py          # main logic (vector_distance, vector_search)
 ├── metrics/
@@ -56,7 +58,7 @@ pyspark_vector/
 
 ```python
 from pyspark.sql import SparkSession
-from pyspark_vector import vector_search
+from pysparky_vector import vector_search
 
 spark = SparkSession.builder.appName("VectorDemo").getOrCreate()
 
@@ -82,25 +84,10 @@ df_euc.show(truncate=False)
 
 ## ⚙️ API Overview
 
-### `vector_distance(df, query_vector, metric_fn, vector_col="vector", top_k=None, alias=None, desc_order=False)`
-Compute a metric using any Spark column expression builder.
-
-**Arguments:**
-
-| Parameter | Description |
-|------------|--------------|
-| `df` | Spark DataFrame containing a vector column |
-| `query_vector` | Python list or tuple (e.g. `[0.2, 0.1, 0.2]`) |
-| `metric_fn` | Function that builds a Spark column expression |
-| `vector_col` | Name of the array column (default `"vector"`) |
-| `top_k` | Optional integer — return only top K results |
-| `alias` | Column name for result |
-| `desc_order` | True if higher value = closer (e.g. cosine) |
-
----
-
-### `vector_search(df, query_vector, metric="euclidean", vector_col="vector", top_k=None, alias=None)`
-User-friendly wrapper that looks up the metric from the internal registry.
+Signatures and parameter documentation are generated from the Python source
+in the [API reference](https://pysparky.github.io/pysparky-vector/api/).
+`vector_distance` accepts a custom Spark expression; `vector_search` chooses
+one of the registered metrics by name.
 
 **Supported metrics:**
 
@@ -143,20 +130,20 @@ mise exec python@3.11.18 uv@0.13.10 -- python scripts/check_license_consistency.
 |----------|--------------|
 | `pip install -e .[dev]` | Editable install for live code updates |
 | `pytest -v` | Run tests |
-| `black pyspark_vector` | Format code |
-| `isort pyspark_vector` | Sort imports |
+| `black pysparky_vector` | Format code |
+| `isort pysparky_vector` | Sort imports |
 
 To verify import path:
 ```python
-import pyspark_vector
-print(pyspark_vector.__file__)
+import pysparky_vector
+print(pysparky_vector.__file__)
 ```
 
 ---
 
 ## 🪶 Example: Add a New Metric
 
-1. Create `pyspark_vector/metrics/my_metric.py`
+1. Create `pysparky_vector/metrics/my_metric.py`
 2. Implement a new Spark expression:
    ```python
    def chebyshev_expr(col_vector, query_array):
@@ -188,3 +175,14 @@ Original project code and documentation are available under the MIT License; see
 
 ## ❤️ Acknowledgements
 Inspired by the performance and expressiveness of Spark SQL, this project aims to bring **vector-DB-like semantics** into the **PySpark ecosystem**, making it easier to run large-scale similarity searches without leaving Spark.
+
+## Documentation site development
+
+The site source is in `src/content/docs/`. Its Python API reference is
+generated from `pysparky_vector/` during the build.
+
+```sh
+mise install
+mise run docs:install
+mise run docs:check
+```
