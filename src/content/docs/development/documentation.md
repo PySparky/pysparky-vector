@@ -22,9 +22,8 @@ mise run docs:check
 ```
 
 `mise run docs:serve` starts a live development server. GitHub Actions checks
-pull requests and pushes to `main`. A workflow dispatch from `main` publishes
-a validated Pages artifact after the repository's Pages source is set to
-GitHub Actions.
+pull requests and pushes to `main`. Pushes to `main` publish a validated Pages
+artifact; a workflow dispatch from `main` is available for manual redeployment.
 
 ## Published paths
 
